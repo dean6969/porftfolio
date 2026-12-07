@@ -14,7 +14,7 @@ Vercel serves the repository root as a static site on every push to `main`.
 | --- | --- |
 | `index.html` | All content, section by section |
 | `style.css` | Design tokens in `:root`, then one block per section, then responsive rules |
-| `script.js` | Menu, section highlight, scroll reveals, hero dot grid, pointer effects, stack table role picker, copy email, Melbourne clock |
+| `script.js` | Menu, section highlight, scroll reveals, the lattice that turns around the portrait in the hero, the signal rail beside the roles, pointer effects, stack table role picker, copy email, Melbourne clock |
 | `assets/edward-nguyen.jpg` | Portrait used in the hero |
 | `assets/Edward_Ng_resume.pdf` | The CV behind every "Download CV" link |
 | `assets/og-image.png` | 1200 x 630 image shown when the link is shared |
@@ -37,3 +37,8 @@ Then open <http://localhost:5501>.
 - **New role**: copy an `<article class="role">` block in `index.html`, then add a column to the
   "Stack by role" table (one `<col>`, one header cell, one cell per row).
 - **Colours and fonts**: change the tokens at the top of `style.css`.
+- **Dark tone**: the header, hero, platform band and contact share one dark tone, set by `data-tone` on the
+  `<html>` tag in `index.html`: `midnight` (default), `graphite` or `aurora`. Add `?tone=graphite` to the URL
+  to preview one without editing the file.
+- **Highlighted figures**: wrap a figure in `<b>` inside a role's bullet list and it gets the gold mark.
+- **Names on the hero lattice**: the `names` list in the hero section of `script.js`.

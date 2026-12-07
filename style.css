@@ -1,7 +1,9 @@
 /* ==========================================================================
    Edward Nguyen portfolio
-   Layout idea: quiet cool-paper ledger pages around one dark band, where the
-   medallion lineage (bronze, silver, gold) runs left to right.
+   Layout idea: a dark stage up top with the portrait at its centre and a
+   lattice turning around it, then quiet cool-paper ledger pages around one
+   dark band, where the medallion lineage (bronze, silver, gold) runs left to
+   right.
    ========================================================================== */
 
 :root {
@@ -15,12 +17,18 @@
   --accent: #1f3fd6;
   --tint: #e6ebfb;
 
-  /* The dark band */
-  --night: #0b1322;
+  /* Dark surfaces: header, hero, platform band, contact.
+     Names ending in -rgb hold bare channels, so they can take an alpha. */
+  --night-rgb: 11 19 34;
+  --night: rgb(var(--night-rgb));
   --night-raised: #131d31;
   --night-line: rgba(255, 255, 255, 0.14);
   --night-text: #e9edf5;
   --night-muted: #9aa6bc;
+  --spark: #8aa4ff; /* the accent, lifted for dark surfaces */
+  --net-rgb: 138 164 255; /* lattice lines and nodes */
+  --hot-rgb: 110 231 255; /* signals travelling through the lattice */
+  --halo-rgb: 38 76 255; /* glow behind the portrait */
 
   /* Medallion layers */
   --bronze: #c17f45;
@@ -38,7 +46,7 @@
   --t-md: 1.25rem;
   --t-lg: 1.75rem;
   --t-xl: clamp(1.9rem, 3.4vw, 2.75rem);
-  --t-hero: clamp(2.5rem, 6.2vw, 4.75rem);
+  --t-hero: clamp(2.25rem, 5.4vw, 4.25rem);
 
   /* Space */
   --gutter: clamp(20px, 4vw, 48px);
@@ -47,6 +55,28 @@
 
   /* Motion */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Other dark tones. Set data-tone on <html>, or preview one with ?tone=graphite. */
+
+html[data-tone="graphite"] {
+  --night-rgb: 17 18 22;
+  --night-raised: #1d1f25;
+  --night-muted: #a3a8b3;
+  --spark: #e3b23c;
+  --net-rgb: 200 206 216;
+  --hot-rgb: 255 206 110;
+  --halo-rgb: 196 142 46;
+}
+
+html[data-tone="aurora"] {
+  --night-rgb: 14 10 38;
+  --night-raised: #1a1542;
+  --night-muted: #a8a3c8;
+  --spark: #b7a1ff;
+  --net-rgb: 183 161 255;
+  --hot-rgb: 94 234 212;
+  --halo-rgb: 116 66 255;
 }
 
 /* Base
@@ -62,9 +92,12 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header) + 16px);
   -webkit-text-size-adjust: 100%;
+  background: var(--night); /* what shows when the page is pulled past its top or bottom */
 }
 
 body {
+  position: relative; /* its own layer, so the pointer aura can sit between the paper and the text */
+  z-index: 0;
   margin: 0;
   background: var(--paper);
   color: var(--ink);
@@ -117,6 +150,8 @@ strong {
   border-radius: 2px;
 }
 
+.site-header :focus-visible,
+.hero :focus-visible,
 .band :focus-visible,
 .contact :focus-visible {
   outline-color: var(--gold);
@@ -223,6 +258,45 @@ h2 {
   font-size: var(--t-sm);
 }
 
+/* On the dark header and hero the filled button turns light */
+
+.site-header .btn,
+.hero .btn {
+  border-color: #fff;
+  background: #fff;
+  color: var(--ink);
+}
+
+.site-header .btn:hover,
+.hero .btn:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.hero .btn--ghost,
+.hero .btn--ghost:hover {
+  border-color: rgba(255, 255, 255, 0.36);
+  background: rgb(var(--night-rgb) / 0.6);
+  color: #fff;
+}
+
+.hero .btn--ghost:hover {
+  border-color: #fff;
+}
+
+.hero .btn--ghost::after {
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.16) 50%, transparent 65%);
+}
+
+.hero .link {
+  text-decoration-color: rgba(255, 255, 255, 0.36);
+}
+
+.hero .link:hover {
+  text-decoration-color: var(--spark);
+}
+
 .link {
   font-weight: 500;
   text-decoration: underline;
@@ -243,15 +317,23 @@ h2 {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(243, 245, 248, 0.9);
+  background: rgb(var(--night-rgb) / 0.94);
+  color: var(--night-text);
   -webkit-backdrop-filter: saturate(1.4) blur(10px);
   backdrop-filter: saturate(1.4) blur(10px);
   border-bottom: 1px solid transparent;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, background-color 0.3s;
+}
+
+/* Clear over the hero until the page scrolls. */
+.js .site-header:not(.is-stuck) {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 .site-header.is-stuck {
-  border-bottom-color: var(--line);
+  border-bottom-color: var(--night-line);
 }
 
 .site-header__in {
@@ -266,6 +348,7 @@ h2 {
 .brand {
   font: 700 1.1875rem / 1 var(--font-display);
   letter-spacing: -0.015em;
+  color: #fff;
   text-decoration: none;
 }
 
@@ -280,142 +363,349 @@ h2 {
 .site-nav a:not(.btn) {
   padding: 6px 0;
   border-bottom: 2px solid transparent;
-  color: var(--muted);
+  color: var(--night-muted);
   text-decoration: none;
   transition: color 0.15s, border-color 0.15s;
 }
 
 .site-nav a:not(.btn):hover {
-  color: var(--ink);
+  color: #fff;
 }
 
 .site-nav a.is-current {
-  color: var(--ink);
-  border-bottom-color: var(--accent);
+  color: #fff;
+  border-bottom-color: var(--spark);
 }
 
 .nav-toggle {
   display: none;
   padding: 9px 14px;
-  border: 1px solid #b9c2d0;
+  border: 1px solid rgba(255, 255, 255, 0.36);
   border-radius: 6px;
   background: transparent;
-  color: var(--ink);
+  color: #fff;
   font: 500 var(--t-sm) / 1 var(--font-body);
   cursor: pointer;
 }
 
 /* Hero
+   A dark stage. The portrait sits in the middle of the screen as the core,
+   and script.js turns a lattice of nodes around it on the canvas.
    ========================================================================== */
 
 .hero {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-  padding: clamp(36px, 6vw, 80px) 0 clamp(48px, 7vw, 88px);
+  margin-top: calc(-1 * var(--header));
+  border-bottom: 1px solid var(--night-line);
+  background: var(--night);
+  color: var(--night-text);
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Dot grid, strongest around the portrait */
+.hero::before {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1.6px);
+  background-size: 28px 28px;
+  background-position: 50% 0;
+  -webkit-mask-image: radial-gradient(64% 62vh at 50% 36vh, #000, transparent);
+  mask-image: radial-gradient(64% 62vh at 50% 36vh, #000, transparent);
+}
+
+/* Glow behind the portrait, and two fainter lights off to the sides */
+.hero::after {
+  background: radial-gradient(48vh 48vh at 50% 36vh, rgb(var(--halo-rgb) / 0.4), rgb(var(--halo-rgb) / 0.12) 48%, transparent),
+    radial-gradient(70vh 54vh at 92% 0, rgb(var(--hot-rgb) / 0.1), transparent),
+    radial-gradient(70vh 54vh at 4% 84vh, rgb(var(--halo-rgb) / 0.18), transparent);
+}
+
+.hero__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--header) + 64px) var(--gutter) 72px;
+  text-align: center;
 }
 
 .hero__canvas {
   position: absolute;
   inset: 0;
+  z-index: -1;
   width: 100%;
   height: 100%;
   pointer-events: none;
 }
 
-.hero__grid {
-  position: relative;
+/* Readouts in the top corners of the stage */
+
+.hud {
+  position: absolute;
+  top: calc(var(--header) + 22px);
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: end;
+  gap: 5px;
+  font: 500 0.6875rem / 1.3 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--night-muted);
 }
 
-.who {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: clamp(24px, 3vw, 36px);
+.hud[hidden] {
+  display: none;
 }
 
-.who__ring {
+.hud--left {
+  left: max(var(--gutter), calc((100% - 1180px) / 2));
+}
+
+.hud--right {
+  right: max(var(--gutter), calc((100% - 1180px) / 2));
+  text-align: right;
+}
+
+.hud span {
+  color: var(--gold);
+}
+
+.hud span::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  background: currentColor;
+}
+
+.hud b {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--night-text);
+}
+
+/* The core: portrait, medallion ring, tick dial, arcs, scan line, lock brackets */
+
+.core {
+  --size: clamp(140px, 15vw, 196px);
+  --lock: 58px; /* how far the lock brackets stand off the portrait */
   position: relative;
-  display: grid;
-  place-items: center;
   flex: none;
-  width: 62px;
-  height: 62px;
-  border-radius: 50%;
+  width: var(--size);
+  height: var(--size);
+  margin-bottom: calc(var(--lock) + 20px);
 }
 
-.who__ring::before {
+.core::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: conic-gradient(from 0deg, var(--bronze), var(--silver), var(--gold), var(--bronze));
-  animation: spin 8s linear infinite;
+  box-shadow: 0 0 46px 4px rgb(var(--halo-rgb) / 0.7), 0 0 130px 36px rgb(var(--halo-rgb) / 0.28);
 }
 
-.who__photo {
-  position: relative;
-  width: 56px;
-  height: 56px;
-  border: 2px solid var(--paper);
+/* A ring that keeps leaving the core, like a signal going out */
+.core::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1px solid rgb(var(--net-rgb) / 0.7);
   border-radius: 50%;
-  object-fit: cover;
-  background: var(--ink);
+  opacity: 0;
+  pointer-events: none;
 }
 
-.who__text {
+.core__photo,
+.core__ring,
+.core__dial,
+.core__arc,
+.core__scan {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.core__photo {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 3px solid var(--night);
+  object-fit: cover;
+  background: #2b2b2b;
+}
+
+.core__ring {
+  inset: -5px;
+  background: conic-gradient(from 0deg, var(--bronze), var(--silver), var(--gold), var(--bronze));
+}
+
+.core__dial {
+  inset: -24px;
+  background: repeating-conic-gradient(rgb(var(--net-rgb) / 0.75) 0 0.7deg, transparent 0.7deg 5deg);
+  -webkit-mask-image: radial-gradient(closest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+  mask-image: radial-gradient(closest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+}
+
+.core__arc {
+  inset: -40px;
+  background: conic-gradient(
+    from 30deg,
+    rgb(var(--hot-rgb) / 0.95) 0 64deg,
+    transparent 64deg 170deg,
+    rgb(var(--net-rgb) / 0.7) 170deg 205deg,
+    transparent 205deg 300deg,
+    rgb(var(--hot-rgb) / 0.5) 300deg 318deg,
+    transparent 318deg
+  );
+  -webkit-mask-image: radial-gradient(closest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+  mask-image: radial-gradient(closest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+}
+
+.core__scan {
+  inset: 3px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.core__scan::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 42%;
+  background: linear-gradient(to bottom, transparent, rgb(var(--hot-rgb) / 0.2) 82%, rgb(var(--hot-rgb) / 0.95));
+  mix-blend-mode: screen;
+  transform: translateY(-110%);
+}
+
+.core__lock {
+  position: absolute;
+  top: calc(-1 * var(--lock));
+  left: calc(-1 * var(--lock));
+  width: calc(100% + 2 * var(--lock));
+  height: calc(100% + 2 * var(--lock));
+  max-width: none;
+  overflow: visible;
+}
+
+.core__lock path {
+  fill: none;
+  stroke: rgb(var(--net-rgb) / 0.9);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.who {
   display: flex;
   flex-direction: column;
-  line-height: 1.35;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: clamp(16px, 2.6vh, 26px);
 }
 
-.who__text strong {
-  font-size: 1rem;
+.who strong {
+  font: 700 1.375rem / 1.1 var(--font-display);
+  letter-spacing: -0.01em;
+  color: #fff;
 }
 
-.who__text span {
-  font-size: var(--t-sm);
-  color: var(--muted);
+.who > span {
+  font: 500 var(--t-xs) / 1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--night-muted);
 }
 
 h1 {
-  font: 700 var(--t-hero) / 0.98 var(--font-display);
+  font: 700 var(--t-hero) / 1 var(--font-display);
   letter-spacing: -0.035em;
   text-wrap: balance;
+  color: #fff;
 }
 
-.lead {
-  max-width: 56ch;
-  margin-top: clamp(20px, 2.4vw, 28px);
-  font-size: 1.1875rem;
-  line-height: 1.55;
-  color: var(--ink-soft);
+/* The second half of the headline is the saving, so it takes the gold layer's colour. */
+h1 .w--gold {
+  color: var(--gold);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 14px 20px;
-  margin-top: clamp(24px, 3vw, 36px);
+  margin-top: clamp(24px, 3.6vh, 38px);
+}
+
+/* Scroll cue at the foot of the stage */
+
+.cue {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  width: 26px;
+  height: 42px;
+  margin-left: -13px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 13px;
+}
+
+.cue::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 4px;
+  height: 8px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--spark);
+}
+
+/* Below the stage: the short introduction next to the before and after figures */
+
+.hero__more {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+  padding: clamp(40px, 5vw, 72px) 0 clamp(56px, 7vw, 96px);
+  border-top: 1px solid var(--night-line);
+}
+
+.lead {
+  max-width: 24em;
+  font: 500 clamp(1.3rem, 2.1vw, 1.75rem) / 1.35 var(--font-display);
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+  color: #fff;
 }
 
 /* Before and after ledger */
 
 .ledger {
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--night-text);
 }
 
 .ledger > .label {
   padding: 12px 0;
+  color: var(--gold);
 }
 
 .ledger__row {
   padding: 18px 0 20px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--night-line);
 }
 
 .ledger__row:last-child {
@@ -426,7 +716,7 @@ h1 {
   font: 500 var(--t-xs) / 1.3 var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--night-muted);
 }
 
 .ledger__nums {
@@ -437,11 +727,12 @@ h1 {
   font: 700 clamp(2.1rem, 3.9vw, 3.1rem) / 1.05 var(--font-display);
   letter-spacing: -0.035em;
   font-variant-numeric: tabular-nums;
+  color: #fff;
 }
 
 .ledger__nums s {
   position: relative;
-  color: #8791a6;
+  color: #7f8aa3;
   font-weight: 400;
   text-decoration: none;
 }
@@ -461,7 +752,7 @@ h1 {
   width: 0.8em;
   height: 0.4em;
   flex: none;
-  color: var(--accent);
+  color: var(--spark);
 }
 
 .ledger__nums b {
@@ -474,7 +765,7 @@ h1 {
   margin-top: 6px;
   font-size: var(--t-sm);
   line-height: 1.5;
-  color: var(--muted);
+  color: var(--night-muted);
 }
 
 /* Platform band
@@ -526,7 +817,7 @@ h1 {
   border-radius: 8px;
   background: radial-gradient(260px circle at var(--x, 50%) var(--y, -60%), rgba(255, 255, 255, 0.1), transparent 65%),
     var(--night-raised);
-  transition: border-color 0.3s, box-shadow 0.3s;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.35s var(--ease);
 }
 
 .stage:hover {
@@ -763,6 +1054,8 @@ h1 {
    ========================================================================== */
 
 .section {
+  position: relative;
+  overflow: clip; /* keeps the light that runs along each divider inside the page */
   padding: var(--section) 0;
 }
 
@@ -837,7 +1130,13 @@ h1 {
 
 /* Experience */
 
+.roles {
+  --rail-x: calc(200px + clamp(24px, 4vw, 56px) / 2); /* the middle of the gap between dates and text */
+  position: relative;
+}
+
 .role {
+  position: relative;
   display: grid;
   grid-template-columns: 200px minmax(0, 1fr);
   gap: 16px clamp(24px, 4vw, 56px);
@@ -933,7 +1232,9 @@ h1 {
   background: var(--accent);
 }
 
+/* Figures carry a highlighter mark; it is drawn across when the list scrolls in. */
 .role__points b {
+  background: linear-gradient(transparent 60%, rgb(227 178 60 / 0.5) 60%) no-repeat 0 0 / 100% 100%;
   color: var(--ink);
 }
 
@@ -996,6 +1297,7 @@ h1 {
 }
 
 .matrix-scroll {
+  position: relative; /* keeps the table's screen-reader-only labels inside the scroll area */
   overflow-x: auto;
   border-top: 2px solid var(--ink);
 }
@@ -1092,7 +1394,8 @@ h1 {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--surface);
+  background: radial-gradient(380px circle at var(--x, 0) var(--y, 50%), rgb(31 63 214 / 0.12), transparent 70%),
+    var(--surface);
   transform: scaleX(0);
   transform-origin: 0 50%;
   transition: transform 0.5s var(--ease);
@@ -1110,6 +1413,19 @@ h1 {
 .project h3 {
   font: 700 var(--t-md) / 1.2 var(--font-display);
   letter-spacing: -0.015em;
+}
+
+.projects {
+  counter-reset: project;
+}
+
+.project h3::before {
+  counter-increment: project;
+  content: counter(project, decimal-leading-zero);
+  margin-right: 14px;
+  font: 400 var(--t-xs) / 1 var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--muted);
 }
 
 .project h3 a {
@@ -1396,6 +1712,72 @@ h1 {
   }
 }
 
+@keyframes core-in {
+  from {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+}
+
+@keyframes lock-on {
+  from {
+    opacity: 0;
+    transform: scale(1.4) rotate(-14deg);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0.5;
+  }
+}
+
+@keyframes ping {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(3.6);
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-110%);
+  }
+
+  55%,
+  100% {
+    transform: translateY(250%);
+  }
+}
+
+@keyframes cue {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
 /* Reading progress, bronze to gold */
 
 .progress {
@@ -1413,7 +1795,7 @@ h1 {
 /* Menu links: the underline grows from the left */
 
 .site-nav a:not(.btn) {
-  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / 0 2px;
+  background: linear-gradient(var(--spark), var(--spark)) no-repeat 0 100% / 0 2px;
   transition: color 0.15s, background-size 0.35s var(--ease);
 }
 
@@ -1440,7 +1822,7 @@ h1 {
 
 h1 .w > span {
   animation: word-up 1s var(--ease) backwards;
-  animation-delay: calc(0.12s + var(--i, 0) * 60ms);
+  animation-delay: calc(0.5s + var(--i, 0) * 60ms);
 }
 
 .js [data-words]:not(.is-split) {
@@ -1456,23 +1838,58 @@ h1 .w > span {
   animation-delay: calc(var(--i, 0) * 60ms);
 }
 
-/* Hero load sequence */
+/* Hero load sequence: the core locks on, then the name, the headline and the buttons */
 
-.who {
-  animation: rise 0.7s var(--ease) 0.05s backwards;
+.core {
+  animation: core-in 1.1s var(--ease) backwards;
 }
 
-.lead {
-  animation: rise 0.8s var(--ease) 0.85s backwards;
+.core::before {
+  animation: breathe 4.5s ease-in-out infinite alternate;
+}
+
+.core::after {
+  animation: ping 5s cubic-bezier(0.2, 0.6, 0.3, 1) 1.8s infinite;
+}
+
+.core__ring {
+  animation: spin 8s linear infinite;
+}
+
+.core__dial {
+  animation: spin 80s linear infinite;
+}
+
+.core__arc {
+  animation: spin 16s linear infinite reverse;
+}
+
+.core__scan::before {
+  animation: scan 5.5s cubic-bezier(0.45, 0, 0.3, 1) 1.6s infinite;
+}
+
+.core__lock {
+  animation: lock-on 1s var(--ease) 0.5s backwards;
+}
+
+.who {
+  animation: rise 0.7s var(--ease) 0.35s backwards;
 }
 
 .actions {
-  animation: rise 0.8s var(--ease) 1s backwards;
+  animation: rise 0.8s var(--ease) 1.2s backwards;
 }
 
-.ledger {
-  animation: rise 0.8s var(--ease) 0.4s backwards;
+.hud,
+.cue {
+  animation: fade 1.2s ease 1.5s backwards;
 }
+
+.cue::before {
+  animation: cue 1.8s var(--ease) infinite;
+}
+
+/* The ledger plays when it scrolls into view; script.js counts the figures in step */
 
 .ledger__row:nth-child(2) {
   --i: 1;
@@ -1482,14 +1899,18 @@ h1 .w > span {
   --i: 2;
 }
 
-.ledger__row {
-  animation: rise 0.7s var(--ease) backwards;
-  animation-delay: calc(0.65s + var(--i, 0) * 0.16s);
+.js [data-ledger]:not(.is-in) .ledger__row {
+  opacity: 0;
 }
 
-.ledger__nums s::after {
+.js [data-ledger].is-in .ledger__row {
+  animation: rise 0.7s var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 0.16s);
+}
+
+.js [data-ledger].is-in .ledger__nums s::after {
   animation: strike 0.5s var(--ease) backwards;
-  animation-delay: calc(1.2s + var(--i, 0) * 0.16s);
+  animation-delay: calc(0.55s + var(--i, 0) * 0.16s);
 }
 
 .ledger__nums svg {
@@ -1498,15 +1919,21 @@ h1 .w > span {
 
 .ledger__nums path {
   stroke-dasharray: 40;
+}
+
+.js [data-ledger].is-in .ledger__nums path {
   animation: draw 0.5s var(--ease) backwards;
-  animation-delay: calc(1.4s + var(--i, 0) * 0.16s);
+  animation-delay: calc(0.75s + var(--i, 0) * 0.16s);
 }
 
 .ledger__nums b {
   display: inline-block;
-  animation: pop 0.6s var(--ease) backwards;
-  animation-delay: calc(1.55s + var(--i, 0) * 0.16s);
   transition: color 0.25s;
+}
+
+.js [data-ledger].is-in .ledger__nums b {
+  animation: pop 0.6s var(--ease) backwards;
+  animation-delay: calc(0.9s + var(--i, 0) * 0.16s);
 }
 
 .ledger__row:hover svg {
@@ -1514,7 +1941,14 @@ h1 .w > span {
 }
 
 .ledger__row:hover b {
-  color: var(--accent);
+  color: var(--gold);
+}
+
+/* Typed labels wait out of sight until they are reached; the part not yet typed keeps its space. */
+
+.js [data-typed]:not(.is-in),
+.untyped {
+  visibility: hidden;
 }
 
 /* Scroll reveals. Hidden only while scripting is on and the block has not been seen. */
@@ -1570,7 +2004,225 @@ h1 .w > span {
 
 .band::after,
 .contact::after {
-  background: radial-gradient(560px circle at var(--mx, 78%) var(--my, 16%), rgba(31, 63, 214, 0.3), transparent 70%);
+  background: radial-gradient(560px circle at var(--mx, 78%) var(--my, 16%), rgb(var(--halo-rgb) / 0.3), transparent 70%);
+}
+
+/* Below the hero
+   The signal that starts in the hero keeps going down the page.
+   ========================================================================== */
+
+@keyframes wire {
+  from {
+    transform: translateX(-180px);
+  }
+
+  to {
+    transform: translateX(100vw);
+  }
+}
+
+@keyframes node-ping {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(3.4);
+  }
+}
+
+@keyframes mark {
+  from {
+    background-size: 0 100%;
+  }
+}
+
+@keyframes cell-in {
+  0% {
+    opacity: 0;
+    background-color: var(--tint);
+  }
+
+  45% {
+    opacity: 1;
+    background-color: var(--tint);
+  }
+
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* A dot grid and a faint cobalt light follow the pointer over the paper sections.
+   script.js adds the element and keeps the dots still while it moves. */
+
+.aura {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 560px;
+  height: 560px;
+  margin: -280px 0 0 -280px;
+  border-radius: 50%;
+  background-image: radial-gradient(rgb(11 19 34 / 0.36) 1px, transparent 1.6px),
+    radial-gradient(closest-side, rgb(31 63 214 / 0.13), transparent);
+  background-size: 26px 26px, 100% 100%;
+  -webkit-mask-image: radial-gradient(closest-side, #000, transparent);
+  mask-image: radial-gradient(closest-side, #000, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+  will-change: transform;
+}
+
+.aura.is-on {
+  opacity: 1;
+}
+
+/* A short light runs along the line between two sections */
+
+.js .section + .section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 180px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  animation: wire 7s linear infinite;
+  pointer-events: none;
+}
+
+.js .section:nth-of-type(odd)::before {
+  animation-delay: -3.5s;
+}
+
+/* About: the opening statement lights up word by word as it is scrolled through.
+   script.js sets --read on the paragraph and --k on each word. */
+
+.rw {
+  opacity: clamp(0.2, calc((var(--read, 2) - var(--k, 0)) * 8 + 0.2), 1);
+  transition: opacity 0.3s linear;
+}
+
+/* Experience: a signal runs down the gutter as the page scrolls and lights each role's node.
+   script.js sets --rail (0 to 1) and --rail-px on .roles, and .is-lit on each role. */
+
+.js .roles::before,
+.js .roles::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--rail-x);
+  pointer-events: none;
+}
+
+.js .roles::before {
+  width: 1px;
+  background: var(--line);
+}
+
+.js .roles::after {
+  width: 3px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: linear-gradient(var(--bronze), var(--silver) 50%, var(--gold));
+  clip-path: inset(0 0 calc((1 - var(--rail, 0)) * 100%) 0);
+}
+
+.roles__head {
+  position: absolute;
+  top: 0;
+  left: var(--rail-x);
+  width: 11px;
+  height: 11px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgb(31 63 214 / 0.3), 0 0 22px 8px rgb(31 63 214 / 0.5);
+  opacity: 0;
+  transform: translateY(var(--rail-px, 0));
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.roles.is-live .roles__head {
+  opacity: 1;
+}
+
+.js .role::before,
+.js .role::after {
+  content: "";
+  position: absolute;
+  top: calc(clamp(28px, 3.4vw, 44px) + 8px);
+  left: var(--rail-x);
+  z-index: 1;
+  width: 11px;
+  height: 11px;
+  margin-left: -5px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.js .role::before {
+  border: 2px solid #b9c2d0;
+  background: var(--paper);
+  transition: border-color 0.3s, background-color 0.3s, box-shadow 0.3s;
+}
+
+.js .role.is-lit::before {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 5px rgb(31 63 214 / 0.14);
+}
+
+.js .role::after {
+  border: 1px solid var(--accent);
+  opacity: 0;
+}
+
+.js .role.is-lit::after {
+  animation: node-ping 0.9s var(--ease);
+}
+
+.js .role__points:not(.is-in) b {
+  background-size: 0 100%;
+}
+
+.js .role__points.is-in b {
+  animation: mark 0.9s var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms + 0.45s);
+}
+
+/* Stack table: cells load in a wave from the top left, and the hovered row answers the column tint */
+
+.matrix td:nth-child(3) {
+  --c: 1;
+}
+
+.matrix td:nth-child(4) {
+  --c: 2;
+}
+
+.matrix td:nth-child(5) {
+  --c: 3;
+}
+
+.matrix td:nth-child(6) {
+  --c: 4;
+}
+
+.js .matrix tbody.is-in td {
+  animation: cell-in 0.9s var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms + var(--c, 0) * 90ms + 0.2s);
+}
+
+.matrix tbody tr:hover td {
+  background-color: rgb(31 63 214 / 0.05);
 }
 
 /* Dates stay in view while a long role scrolls past */
@@ -1696,16 +2348,19 @@ h1 .w > span {
 }
 
 @media (max-width: 900px) {
-  .hero__grid,
+  .hero__more,
   .about,
   .contact__grid,
   .split {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .hero__grid,
   .contact__grid {
     align-items: start;
+  }
+
+  .hud {
+    display: none;
   }
 
   .band__head,
@@ -1719,6 +2374,21 @@ h1 .w > span {
 
   .role {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The rail moves to the left edge, and the roles step in to make room. */
+  .roles {
+    --rail-x: 5px;
+  }
+
+  .js .roles {
+    padding-left: 28px;
+  }
+
+  .js .role::before,
+  .js .role::after {
+    top: calc(clamp(28px, 3.4vw, 44px) + 5px);
+    left: calc(var(--rail-x) - 28px); /* back out of the padding, onto the rail */
   }
 
   .role__when {
@@ -1748,9 +2418,9 @@ h1 .w > span {
     align-items: stretch;
     gap: 0;
     padding: 8px var(--gutter) 20px;
-    background: var(--paper);
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 18px 30px -18px rgba(11, 19, 34, 0.35);
+    background: var(--night);
+    border-bottom: 1px solid var(--night-line);
+    box-shadow: 0 18px 30px -18px rgba(0, 0, 0, 0.6);
     font-size: 1.0625rem;
   }
 
@@ -1760,9 +2430,9 @@ h1 .w > span {
 
   .js .site-nav a:not(.btn) {
     padding: 13px 0;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--night-line);
     background: none;
-    color: var(--ink);
+    color: var(--night-text);
   }
 
   .js .site-nav .btn {
@@ -1830,6 +2500,29 @@ h1 .w > span {
   }
 }
 
+@media (max-width: 700px) {
+  .h1-break {
+    display: none;
+  }
+}
+
+/* Short screens: a smaller core, tighter spacing, and no room for the scroll cue */
+@media (max-height: 720px) {
+  .hero__stage {
+    padding-top: calc(var(--header) + 54px);
+    padding-bottom: 40px;
+  }
+
+  .core {
+    --size: clamp(112px, 11vw, 140px);
+    --lock: 46px;
+  }
+
+  .cue {
+    display: none;
+  }
+}
+
 @media (max-width: 520px) {
   .clients > div {
     grid-template-columns: 76px minmax(0, 1fr);
@@ -1862,8 +2555,21 @@ h1 .w > span {
   }
 
   .stage:not(:last-child)::before,
-  .stage__pulse {
+  .stage__pulse,
+  .core__scan,
+  .cue,
+  .aura,
+  .roles__head,
+  .js .section + .section::before {
     display: none;
+  }
+
+  .js .role__points:not(.is-in) b {
+    background-size: 100% 100%;
+  }
+
+  .js [data-ledger]:not(.is-in) .ledger__row {
+    opacity: 1;
   }
 
   .js [data-reveal]:not(.is-in),
@@ -1883,13 +2589,37 @@ h1 .w > span {
 @media print {
   .site-header,
   .nav-toggle,
-  .copy {
+  .copy,
+  .hero__canvas,
+  .hud,
+  .cue,
+  .core__arc,
+  .core__dial,
+  .core__scan,
+  .core__lock {
     display: none;
   }
 
+  .hero,
   .band,
   .contact {
     background: none;
+    color: var(--ink);
+  }
+
+  .hero {
+    margin-top: 0;
+  }
+
+  .hero__stage {
+    min-height: 0;
+    padding-top: 24px;
+  }
+
+  h1,
+  .who strong,
+  .lead,
+  .ledger__nums {
     color: var(--ink);
   }
 }

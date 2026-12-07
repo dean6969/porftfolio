@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-tone="midnight">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,7 +9,7 @@
       content="Senior Data Engineer at Trendii in Melbourne. I migrate data platforms to Azure Databricks, Snowflake and AWS, and cut what they cost to run."
     />
     <meta name="author" content="Edward Nguyen" />
-    <meta name="theme-color" content="#f3f5f8" />
+    <meta name="theme-color" content="#0b1322" />
     <link rel="canonical" href="https://edwardng.vercel.app/" />
 
     <meta property="og:type" content="profile" />
@@ -27,6 +27,10 @@
     <script>
       document.documentElement.classList.add("js");
       (function () {
+        // Preview another dark tone with ?tone=graphite or ?tone=aurora.
+        var tone = /[?&]tone=(midnight|graphite|aurora)(&|$)/.exec(window.location.search);
+        if (tone) document.documentElement.setAttribute("data-tone", tone[1]);
+
         function check() {
           if (!window.jQuery) document.documentElement.classList.remove("js");
         }
@@ -96,96 +100,110 @@
     <main id="main">
       <!-- Hero -->
       <section class="hero" id="intro" aria-labelledby="hero-title">
-        <canvas class="hero__canvas" aria-hidden="true"></canvas>
-        <div class="wrap hero__grid">
-          <div class="hero__main">
-            <p class="who">
-              <span class="who__ring">
-                <img
-                  class="who__photo"
-                  src="assets/edward-nguyen.jpg"
-                  width="56"
-                  height="56"
-                  alt="Portrait of Edward Nguyen"
-                />
-              </span>
-              <span class="who__text">
-                <strong>Edward Nguyen</strong>
-                <span>Senior Data Engineer at Trendii, Melbourne</span>
-              </span>
-            </p>
-            <h1 id="hero-title" aria-label="I migrate data platforms and cut what they cost to run.">
-              <span class="w" aria-hidden="true"><span style="--i: 0">I</span></span>
-              <span class="w" aria-hidden="true"><span style="--i: 1">migrate</span></span>
-              <span class="w" aria-hidden="true"><span style="--i: 2">data</span></span>
-              <span class="w" aria-hidden="true"><span style="--i: 3">platforms</span></span>
-              <span class="w" aria-hidden="true"><span style="--i: 4">and</span></span>
-              <span class="w" aria-hidden="true"><span style="--i: 5">cut</span></span>
-              <span class="w" aria-hidden="true"><span style="--i: 6">what</span></span>
-              <span class="w" aria-hidden="true"><span style="--i: 7">they</span></span>
-              <span class="w" aria-hidden="true"><span style="--i: 8">cost</span></span>
-              <span class="w" aria-hidden="true"><span style="--i: 9">to</span></span>
-              <span class="w" aria-hidden="true"><span style="--i: 10">run.</span></span>
-            </h1>
-            <p class="lead">
-              Five-plus years building lakehouses and warehouses on Azure, AWS and GCP. At Trendii I led the move
-              from BigQuery to Azure Databricks in about two months. Before that I moved SQL Server workloads to AWS
-              and Snowflake for Dentsu's enterprise clients.
-            </p>
-            <div class="actions">
-              <a class="btn" href="assets/Edward_Ng_resume.pdf" download="Edward_Nguyen_CV.pdf" data-magnetic>Download CV</a>
-              <a class="btn btn--ghost" href="mailto:edwardngu96@gmail.com" data-magnetic>Email me</a>
-              <a class="link" href="https://www.linkedin.com/in/edwardngt/" target="_blank" rel="noopener">LinkedIn</a>
-              <a class="link" href="https://github.com/dean6969" target="_blank" rel="noopener">GitHub</a>
-            </div>
+        <div class="hero__stage">
+          <canvas class="hero__canvas" aria-hidden="true"></canvas>
+
+          <p class="hud hud--left" aria-hidden="true"><span>Base</span>Melbourne 37.81&deg;S 144.96&deg;E</p>
+          <p class="hud hud--right" id="hud-clock" aria-hidden="true" hidden><span>Local time</span><b id="hud-time"></b></p>
+
+          <div class="core">
+            <span class="core__arc" aria-hidden="true"></span>
+            <span class="core__dial" aria-hidden="true"></span>
+            <span class="core__ring" aria-hidden="true"></span>
+            <img
+              class="core__photo"
+              src="assets/edward-nguyen.jpg"
+              width="196"
+              height="196"
+              alt="Portrait of Edward Nguyen"
+            />
+            <span class="core__scan" aria-hidden="true"></span>
+            <svg class="core__lock" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+              <path d="M1 13V1h12M87 1h12v12M99 87v12H87M13 99H1V87" />
+            </svg>
           </div>
 
-          <aside class="ledger" aria-labelledby="ledger-title">
-            <p class="label" id="ledger-title" data-scramble>Trendii, before and after</p>
-            <dl>
-              <div class="ledger__row">
-                <dt>Pipelines</dt>
-                <dd>
-                  <span class="ledger__nums">
-                    <s>300</s>
-                    <svg viewBox="0 0 40 20" aria-hidden="true" focusable="false">
-                      <path d="M0 10h37M28 2l9 8-9 8" fill="none" stroke="currentColor" stroke-width="2.5" />
-                    </svg>
-                    <span class="sr">to</span>
-                    <b data-count-from="300" data-count-to="80">80</b>
-                  </span>
-                  <span class="ledger__note">About 300 legacy jobs consolidated into about 80 reusable workflows.</span>
-                </dd>
-              </div>
-              <div class="ledger__row">
-                <dt>Monthly compute</dt>
-                <dd>
-                  <span class="ledger__nums">
-                    <s>$1.5K</s>
-                    <svg viewBox="0 0 40 20" aria-hidden="true" focusable="false">
-                      <path d="M0 10h37M28 2l9 8-9 8" fill="none" stroke="currentColor" stroke-width="2.5" />
-                    </svg>
-                    <span class="sr">to</span>
-                    <b data-count-from="1500" data-count-to="300" data-prefix="$">$300</b>
-                  </span>
-                  <span class="ledger__note">Roughly 80% lower after the move to Databricks job clusters.</span>
-                </dd>
-              </div>
-              <div class="ledger__row">
-                <dt>Conversion rate</dt>
-                <dd>
-                  <span class="ledger__nums">
-                    <s>0.5%</s>
-                    <svg viewBox="0 0 40 20" aria-hidden="true" focusable="false">
-                      <path d="M0 10h37M28 2l9 8-9 8" fill="none" stroke="currentColor" stroke-width="2.5" />
-                    </svg>
-                    <span class="sr">to</span>
-                    <b data-count-from="0.5" data-count-to="2.5" data-decimals="1" data-suffix="%">2.5%</b>
-                  </span>
-                  <span class="ledger__note">On product ads, helped by a Bayesian eCPM ranking pipeline.</span>
-                </dd>
-              </div>
-            </dl>
+          <p class="who">
+            <strong>Edward Nguyen</strong>
+            <span data-typed>Senior Data Engineer at Trendii, Melbourne</span>
+          </p>
+          <h1 id="hero-title" aria-label="I migrate data platforms and cut what they cost to run.">
+            <span class="w" aria-hidden="true"><span style="--i: 0">I</span></span>
+            <span class="w" aria-hidden="true"><span style="--i: 1">migrate</span></span>
+            <span class="w" aria-hidden="true"><span style="--i: 2">data</span></span>
+            <span class="w" aria-hidden="true"><span style="--i: 3">platforms</span></span>
+            <br class="h1-break" />
+            <span class="w" aria-hidden="true"><span style="--i: 4">and</span></span>
+            <span class="w w--gold" aria-hidden="true"><span style="--i: 5">cut</span></span>
+            <span class="w w--gold" aria-hidden="true"><span style="--i: 6">what</span></span>
+            <span class="w w--gold" aria-hidden="true"><span style="--i: 7">they</span></span>
+            <span class="w w--gold" aria-hidden="true"><span style="--i: 8">cost</span></span>
+            <span class="w w--gold" aria-hidden="true"><span style="--i: 9">to</span></span>
+            <span class="w w--gold" aria-hidden="true"><span style="--i: 10">run.</span></span>
+          </h1>
+          <div class="actions">
+            <a class="btn" href="assets/Edward_Ng_resume.pdf" download="Edward_Nguyen_CV.pdf" data-magnetic>Download CV</a>
+            <a class="btn btn--ghost" href="mailto:edwardngu96@gmail.com" data-magnetic>Email me</a>
+            <a class="link" href="https://www.linkedin.com/in/edwardngt/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="link" href="https://github.com/dean6969" target="_blank" rel="noopener">GitHub</a>
+          </div>
+
+          <a class="cue" href="#numbers"><span class="sr">Scroll to the numbers</span></a>
+        </div>
+
+        <div class="wrap hero__more" id="numbers">
+          <p class="lead" data-reveal>
+            Five-plus years building lakehouses and warehouses on Azure, AWS and GCP. At Trendii I led the move from
+            BigQuery to Azure Databricks in about two months. Before that I moved SQL Server workloads to AWS and
+            Snowflake for Dentsu's enterprise clients.
+          </p>
+
+          <aside class="ledger" aria-labelledby="ledger-title" data-ledger>
+            <p class="label" id="ledger-title" data-typed>Trendii, before and after</p>
+          <dl>
+            <div class="ledger__row">
+              <dt>Pipelines</dt>
+              <dd>
+                <span class="ledger__nums">
+                  <s>300</s>
+                  <svg viewBox="0 0 40 20" aria-hidden="true" focusable="false">
+                    <path d="M0 10h37M28 2l9 8-9 8" fill="none" stroke="currentColor" stroke-width="2.5" />
+                  </svg>
+                  <span class="sr">to</span>
+                  <b data-count-from="300" data-count-to="80">80</b>
+                </span>
+                <span class="ledger__note">About 300 legacy jobs consolidated into about 80 reusable workflows.</span>
+              </dd>
+            </div>
+            <div class="ledger__row">
+              <dt>Monthly compute</dt>
+              <dd>
+                <span class="ledger__nums">
+                  <s>$1.5K</s>
+                  <svg viewBox="0 0 40 20" aria-hidden="true" focusable="false">
+                    <path d="M0 10h37M28 2l9 8-9 8" fill="none" stroke="currentColor" stroke-width="2.5" />
+                  </svg>
+                  <span class="sr">to</span>
+                  <b data-count-from="1500" data-count-to="300" data-prefix="$">$300</b>
+                </span>
+                <span class="ledger__note">Roughly 80% lower after the move to Databricks job clusters.</span>
+              </dd>
+            </div>
+            <div class="ledger__row">
+              <dt>Conversion rate</dt>
+              <dd>
+                <span class="ledger__nums">
+                  <s>0.5%</s>
+                  <svg viewBox="0 0 40 20" aria-hidden="true" focusable="false">
+                    <path d="M0 10h37M28 2l9 8-9 8" fill="none" stroke="currentColor" stroke-width="2.5" />
+                  </svg>
+                  <span class="sr">to</span>
+                  <b data-count-from="0.5" data-count-to="2.5" data-decimals="1" data-suffix="%">2.5%</b>
+                </span>
+                <span class="ledger__note">On product ads, helped by a Bayesian eCPM ranking pipeline.</span>
+              </dd>
+            </div>
+          </dl>
           </aside>
         </div>
       </section>
@@ -195,7 +213,7 @@
         <div class="wrap">
           <header class="band__head" data-reveal>
             <div>
-              <p class="label" data-scramble>Current platform</p>
+              <p class="label" data-typed>Current platform</p>
               <h2 id="platform-title" data-words>The lakehouse I run at Trendii</h2>
             </div>
             <p>
@@ -318,215 +336,217 @@
             <p>Five roles across three clouds. The full detail is in the CV.</p>
           </header>
 
-          <article class="role" data-reveal id="trendii">
-            <div class="role__when">
-              <strong>Oct 2025 to present</strong>
-              Melbourne, Australia
-              <span class="role__now">Current</span>
-            </div>
-            <div class="role__body">
-              <h3>Trendii</h3>
-              <p class="role__title">Senior Data Engineer <span>· AdTech</span></p>
-              <ul class="role__points" data-stagger>
-                <li>
-                  Led the migration of the production data platform from GCP BigQuery to Azure Databricks in about two
-                  months, consolidating roughly <b>300 legacy pipelines into about 80</b> reusable workflows.
-                </li>
-                <li>
-                  Cut monthly compute cost by <b>about 80%</b>, from around $1.5K to $300, by moving workloads onto
-                  Databricks job clusters and reusable Spark patterns.
-                </li>
-                <li>
-                  Built a medallion lakehouse: bronze ingestion from Azure Event Hubs (AVRO), a star-schema silver
-                  layer governed in Unity Catalog, and gold served through Azure Synapse Serverless.
-                </li>
-                <li>
-                  Designed a Bayesian eCPM ranking pipeline for product ads, which helped lift conversion rate from
-                  <b>0.5% to 2.5%</b>.
-                </li>
-                <li>
-                  Added bot-click detection, anomaly detection and alerting across the click and pixel pipelines, so
-                  traffic spikes and publisher-side ad outages get investigated early.
-                </li>
-                <li>
-                  Lead a three-person data team of two data engineers and one analyst, covering technical design,
-                  backlog, documentation and production support.
-                </li>
-                <li>
-                  Serve brands and publishers through Metabase and Databricks Lakeview and Genie: two analytics
-                  products with 100+ questions, plus 15+ internal dashboards.
-                </li>
-                <li>Manage Azure Storage, Key Vault and Databricks with Terraform, deployed through Azure DevOps.</li>
-              </ul>
-              <ul class="chips" data-stagger aria-label="Main tools at Trendii">
-                <li>Azure Databricks</li>
-                <li>Azure Data Factory</li>
-                <li>Delta Lake</li>
-                <li>Unity Catalog</li>
-                <li>Synapse</li>
-                <li>PySpark</li>
-                <li>Event Hubs</li>
-                <li>Terraform</li>
-                <li>Azure DevOps</li>
-                <li>Metabase</li>
-              </ul>
-            </div>
-          </article>
+          <div class="roles">
+            <article class="role" data-reveal id="trendii">
+              <div class="role__when">
+                <strong>Oct 2025 to present</strong>
+                Melbourne, Australia
+                <span class="role__now">Current</span>
+              </div>
+              <div class="role__body">
+                <h3>Trendii</h3>
+                <p class="role__title">Senior Data Engineer <span>· AdTech</span></p>
+                <ul class="role__points" data-stagger>
+                  <li>
+                    Led the migration of the production data platform from GCP BigQuery to Azure Databricks in about two
+                    months, consolidating roughly <b>300 legacy pipelines into about 80</b> reusable workflows.
+                  </li>
+                  <li>
+                    Cut monthly compute cost by <b>about 80%</b>, from around $1.5K to $300, by moving workloads onto
+                    Databricks job clusters and reusable Spark patterns.
+                  </li>
+                  <li>
+                    Built a medallion lakehouse: bronze ingestion from Azure Event Hubs (AVRO), a star-schema silver
+                    layer governed in Unity Catalog, and gold served through Azure Synapse Serverless.
+                  </li>
+                  <li>
+                    Designed a Bayesian eCPM ranking pipeline for product ads, which helped lift conversion rate from
+                    <b>0.5% to 2.5%</b>.
+                  </li>
+                  <li>
+                    Added bot-click detection, anomaly detection and alerting across the click and pixel pipelines, so
+                    traffic spikes and publisher-side ad outages get investigated early.
+                  </li>
+                  <li>
+                    Lead a three-person data team of two data engineers and one analyst, covering technical design,
+                    backlog, documentation and production support.
+                  </li>
+                  <li>
+                    Serve brands and publishers through Metabase and Databricks Lakeview and Genie: two analytics
+                    products with 100+ questions, plus 15+ internal dashboards.
+                  </li>
+                  <li>Manage Azure Storage, Key Vault and Databricks with Terraform, deployed through Azure DevOps.</li>
+                </ul>
+                <ul class="chips" data-stagger aria-label="Main tools at Trendii">
+                  <li>Azure Databricks</li>
+                  <li>Azure Data Factory</li>
+                  <li>Delta Lake</li>
+                  <li>Unity Catalog</li>
+                  <li>Synapse</li>
+                  <li>PySpark</li>
+                  <li>Event Hubs</li>
+                  <li>Terraform</li>
+                  <li>Azure DevOps</li>
+                  <li>Metabase</li>
+                </ul>
+              </div>
+            </article>
 
-          <article class="role" data-reveal id="dentsu">
-            <div class="role__when">
-              <strong>Mar 2024 to Sep 2024</strong>
-              Melbourne, Australia
-            </div>
-            <div class="role__body">
-              <h3>Dentsu</h3>
-              <p class="role__title">Data Engineer <span>· Consulting</span></p>
-              <p class="role__intro">
-                Consulting data engineering for enterprise clients in banking, government and utilities. Delivered 5+
-                end-to-end data solutions across finance, energy, construction and marketing.
-              </p>
-              <dl class="clients" data-stagger>
-                <div>
-                  <dt>NAB</dt>
-                  <dd class="clients__sector">Banking</dd>
-                  <dd>Migrated Adobe Analytics data feeds to an AWS pipeline built on Lambda and Glue.</dd>
-                </div>
-                <div>
-                  <dt>QBCC</dt>
-                  <dd class="clients__sector">Government</dd>
-                  <dd>Built the AWS data platform.</dd>
-                </div>
-                <div>
-                  <dt>Veolia</dt>
-                  <dd class="clients__sector">Utilities</dd>
-                  <dd>Data engineering delivery on AWS and Snowflake.</dd>
-                </div>
-              </dl>
-              <ul class="role__points" data-stagger>
-                <li>
-                  Moved on-prem SQL Server workloads to a cloud data platform on AWS and Snowflake, modelled with dbt
-                  in Data Vault 2.0 and Kimball star schemas over millions to billions of records.
-                </li>
-                <li>
-                  Built and maintained 10+ pipelines on AWS (Lambda, Glue, EMR, SQS, SNS, ECS Fargate), which raised
-                  processing efficiency by <b>30%</b> and cut operating cost by <b>20%</b>.
-                </li>
-                <li>
-                  Built streaming ingestion with Kinesis and Kafka into EMR PySpark at <b>99.9% uptime</b>, with 40%
-                  lower ingestion latency.
-                </li>
-                <li>
-                  Automated infrastructure with CDK and Terraform, and CI/CD on CodePipeline and Azure DevOps, which
-                  cut deployment time by <b>80%</b>.
-                </li>
-                <li>Managed Redshift data architectures holding more than 10 TB.</li>
-              </ul>
-              <ul class="chips" data-stagger aria-label="Main tools at Dentsu">
-                <li>AWS</li>
-                <li>Snowflake</li>
-                <li>dbt</li>
-                <li>Lambda</li>
-                <li>Glue</li>
-                <li>Kinesis</li>
-                <li>Kafka</li>
-                <li>Redshift</li>
-                <li>Terraform</li>
-                <li>CDK</li>
-                <li>Tableau</li>
-              </ul>
-            </div>
-          </article>
+            <article class="role" data-reveal id="dentsu">
+              <div class="role__when">
+                <strong>Mar 2024 to Sep 2024</strong>
+                Melbourne, Australia
+              </div>
+              <div class="role__body">
+                <h3>Dentsu</h3>
+                <p class="role__title">Data Engineer <span>· Consulting</span></p>
+                <p class="role__intro">
+                  Consulting data engineering for enterprise clients in banking, government and utilities. Delivered 5+
+                  end-to-end data solutions across finance, energy, construction and marketing.
+                </p>
+                <dl class="clients" data-stagger>
+                  <div>
+                    <dt>NAB</dt>
+                    <dd class="clients__sector">Banking</dd>
+                    <dd>Migrated Adobe Analytics data feeds to an AWS pipeline built on Lambda and Glue.</dd>
+                  </div>
+                  <div>
+                    <dt>QBCC</dt>
+                    <dd class="clients__sector">Government</dd>
+                    <dd>Built the AWS data platform.</dd>
+                  </div>
+                  <div>
+                    <dt>Veolia</dt>
+                    <dd class="clients__sector">Utilities</dd>
+                    <dd>Data engineering delivery on AWS and Snowflake.</dd>
+                  </div>
+                </dl>
+                <ul class="role__points" data-stagger>
+                  <li>
+                    Moved on-prem SQL Server workloads to a cloud data platform on AWS and Snowflake, modelled with dbt
+                    in Data Vault 2.0 and Kimball star schemas over millions to billions of records.
+                  </li>
+                  <li>
+                    Built and maintained 10+ pipelines on AWS (Lambda, Glue, EMR, SQS, SNS, ECS Fargate), which raised
+                    processing efficiency by <b>30%</b> and cut operating cost by <b>20%</b>.
+                  </li>
+                  <li>
+                    Built streaming ingestion with Kinesis and Kafka into EMR PySpark at <b>99.9% uptime</b>, with 40%
+                    lower ingestion latency.
+                  </li>
+                  <li>
+                    Automated infrastructure with CDK and Terraform, and CI/CD on CodePipeline and Azure DevOps, which
+                    cut deployment time by <b>80%</b>.
+                  </li>
+                  <li>Managed Redshift data architectures holding more than 10 TB.</li>
+                </ul>
+                <ul class="chips" data-stagger aria-label="Main tools at Dentsu">
+                  <li>AWS</li>
+                  <li>Snowflake</li>
+                  <li>dbt</li>
+                  <li>Lambda</li>
+                  <li>Glue</li>
+                  <li>Kinesis</li>
+                  <li>Kafka</li>
+                  <li>Redshift</li>
+                  <li>Terraform</li>
+                  <li>CDK</li>
+                  <li>Tableau</li>
+                </ul>
+              </div>
+            </article>
 
-          <article class="role" data-reveal id="pte-master">
-            <div class="role__when">
-              <strong>Jan 2023 to Mar 2024</strong>
-              Sydney, Australia
-            </div>
-            <div class="role__body">
-              <h3>PTE Master</h3>
-              <p class="role__title">Data Engineer <span>· EdTech</span></p>
-              <ul class="role__points" data-stagger>
-                <li>
-                  Designed the warehouse schema and automated ELT with Airflow, loading API and database data from an
-                  S3 data lake into Snowflake.
-                </li>
-                <li>Transformed data with dbt (SQL, Jinja, macros) into models that feed Power BI reporting.</li>
-                <li>
-                  Tuned Snowflake through clustering checks and micro-partition rebuilds for a
-                  <b>20% performance gain</b>.
-                </li>
-                <li>Built real-time ingestion with S3, EventBridge, Kinesis, SQS and Snowpipe.</li>
-                <li>Provisioned AWS with Terraform and CloudFormation, with GitHub Actions for CI/CD.</li>
-              </ul>
-              <ul class="chips" data-stagger aria-label="Main tools at PTE Master">
-                <li>Snowflake</li>
-                <li>Airflow</li>
-                <li>dbt</li>
-                <li>AWS</li>
-                <li>Snowpipe</li>
-                <li>Terraform</li>
-                <li>Power BI</li>
-              </ul>
-            </div>
-          </article>
+            <article class="role" data-reveal id="pte-master">
+              <div class="role__when">
+                <strong>Jan 2023 to Mar 2024</strong>
+                Sydney, Australia
+              </div>
+              <div class="role__body">
+                <h3>PTE Master</h3>
+                <p class="role__title">Data Engineer <span>· EdTech</span></p>
+                <ul class="role__points" data-stagger>
+                  <li>
+                    Designed the warehouse schema and automated ELT with Airflow, loading API and database data from an
+                    S3 data lake into Snowflake.
+                  </li>
+                  <li>Transformed data with dbt (SQL, Jinja, macros) into models that feed Power BI reporting.</li>
+                  <li>
+                    Tuned Snowflake through clustering checks and micro-partition rebuilds for a
+                    <b>20% performance gain</b>.
+                  </li>
+                  <li>Built real-time ingestion with S3, EventBridge, Kinesis, SQS and Snowpipe.</li>
+                  <li>Provisioned AWS with Terraform and CloudFormation, with GitHub Actions for CI/CD.</li>
+                </ul>
+                <ul class="chips" data-stagger aria-label="Main tools at PTE Master">
+                  <li>Snowflake</li>
+                  <li>Airflow</li>
+                  <li>dbt</li>
+                  <li>AWS</li>
+                  <li>Snowpipe</li>
+                  <li>Terraform</li>
+                  <li>Power BI</li>
+                </ul>
+              </div>
+            </article>
 
-          <article class="role" data-reveal id="jung-talents">
-            <div class="role__when">
-              <strong>Jan 2022 to Dec 2022</strong>
-              Melbourne, Australia
-            </div>
-            <div class="role__body">
-              <h3>Jung Talents</h3>
-              <p class="role__title">Data Engineer <span>· Retail and energy</span></p>
-              <ul class="role__points" data-stagger>
-                <li>
-                  Orchestrated and migrated ETL workflows with Airflow on Cloud Composer across PySpark and Hadoop
-                  workloads.
-                </li>
-                <li>Transformed data with dbt in BigQuery, serving Looker dashboards.</li>
-                <li>Secured data with IAM roles and Cloud KMS encryption.</li>
-                <li>
-                  Built real-time streaming with Cloud Pub/Sub, with Terraform and GitHub Actions for infrastructure
-                  and CI/CD.
-                </li>
-              </ul>
-              <ul class="chips" data-stagger aria-label="Main tools at Jung Talents">
-                <li>GCP</li>
-                <li>BigQuery</li>
-                <li>Cloud Composer</li>
-                <li>dbt</li>
-                <li>PySpark</li>
-                <li>Pub/Sub</li>
-                <li>Looker</li>
-              </ul>
-            </div>
-          </article>
+            <article class="role" data-reveal id="jung-talents">
+              <div class="role__when">
+                <strong>Jan 2022 to Dec 2022</strong>
+                Melbourne, Australia
+              </div>
+              <div class="role__body">
+                <h3>Jung Talents</h3>
+                <p class="role__title">Data Engineer <span>· Retail and energy</span></p>
+                <ul class="role__points" data-stagger>
+                  <li>
+                    Orchestrated and migrated ETL workflows with Airflow on Cloud Composer across PySpark and Hadoop
+                    workloads.
+                  </li>
+                  <li>Transformed data with dbt in BigQuery, serving Looker dashboards.</li>
+                  <li>Secured data with IAM roles and Cloud KMS encryption.</li>
+                  <li>
+                    Built real-time streaming with Cloud Pub/Sub, with Terraform and GitHub Actions for infrastructure
+                    and CI/CD.
+                  </li>
+                </ul>
+                <ul class="chips" data-stagger aria-label="Main tools at Jung Talents">
+                  <li>GCP</li>
+                  <li>BigQuery</li>
+                  <li>Cloud Composer</li>
+                  <li>dbt</li>
+                  <li>PySpark</li>
+                  <li>Pub/Sub</li>
+                  <li>Looker</li>
+                </ul>
+              </div>
+            </article>
 
-          <article class="role" data-reveal id="vnpay">
-            <div class="role__when">
-              <strong>Oct 2019 to Oct 2021</strong>
-              Hanoi, Vietnam
-            </div>
-            <div class="role__body">
-              <h3>VNPAY</h3>
-              <p class="role__title">Operation Analyst <span>· Fintech</span></p>
-              <ul class="role__points" data-stagger>
-                <li>
-                  Led a small cross-functional team optimising e-invoice systems for major banks and SMEs, which
-                  raised overall system efficiency by <b>20%</b>.
-                </li>
-                <li>Analysed Oracle and SQL Server data with SQL, Excel and Power BI to support business decisions.</li>
-                <li>Ran A/B tests and predictive models that cut operational risk by <b>15%</b>.</li>
-              </ul>
-              <ul class="chips" data-stagger aria-label="Main tools at VNPAY">
-                <li>SQL</li>
-                <li>Oracle</li>
-                <li>SQL Server</li>
-                <li>Power BI</li>
-                <li>Excel</li>
-              </ul>
-            </div>
-          </article>
+            <article class="role" data-reveal id="vnpay">
+              <div class="role__when">
+                <strong>Oct 2019 to Oct 2021</strong>
+                Hanoi, Vietnam
+              </div>
+              <div class="role__body">
+                <h3>VNPAY</h3>
+                <p class="role__title">Operation Analyst <span>· Fintech</span></p>
+                <ul class="role__points" data-stagger>
+                  <li>
+                    Led a small cross-functional team optimising e-invoice systems for major banks and SMEs, which
+                    raised overall system efficiency by <b>20%</b>.
+                  </li>
+                  <li>Analysed Oracle and SQL Server data with SQL, Excel and Power BI to support business decisions.</li>
+                  <li>Ran A/B tests and predictive models that cut operational risk by <b>15%</b>.</li>
+                </ul>
+                <ul class="chips" data-stagger aria-label="Main tools at VNPAY">
+                  <li>SQL</li>
+                  <li>Oracle</li>
+                  <li>SQL Server</li>
+                  <li>Power BI</li>
+                  <li>Excel</li>
+                </ul>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -739,7 +759,7 @@
 
           <div class="split">
             <div>
-              <p class="label" data-scramble>Education</p>
+              <p class="label" data-typed>Education</p>
               <ul class="schools" data-stagger>
                 <li>
                   <h3>Monash University</h3>
@@ -759,7 +779,7 @@
               </ul>
             </div>
             <div>
-              <p class="label" data-scramble>Certifications and awards</p>
+              <p class="label" data-typed>Certifications and awards</p>
               <ul class="awards" data-stagger>
                 <li>
                   <span class="awards__year">2024</span>
@@ -807,7 +827,7 @@
       <div class="wrap">
         <div class="contact__grid">
           <div>
-            <p class="label" data-scramble>Contact</p>
+            <p class="label" data-typed>Contact</p>
             <h2 id="contact-title" data-words>Planning a migration, or a platform that costs too much?</h2>
             <p class="contact__lead" data-reveal>
               I'm based in Melbourne and happy to talk about lakehouse architecture, Databricks, Snowflake, Data Vault
