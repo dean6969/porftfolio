@@ -1,453 +1,867 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Portfolio</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Edward Nguyen | Senior Data Engineer in Melbourne</title>
+    <meta
+      name="description"
+      content="Senior Data Engineer at Trendii in Melbourne. I migrate data platforms to Azure Databricks, Snowflake and AWS, and cut what they cost to run."
+    />
+    <meta name="author" content="Edward Nguyen" />
+    <meta name="theme-color" content="#f3f5f8" />
+    <link rel="canonical" href="https://edwardng.vercel.app/" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://edwardng.vercel.app/" />
+    <meta property="og:title" content="Edward Nguyen | Senior Data Engineer" />
+    <meta
+      property="og:description"
+      content="I migrate data platforms and cut what they cost to run. BigQuery to Azure Databricks at Trendii, SQL Server to AWS and Snowflake at Dentsu."
+    />
+    <meta property="og:image" content="https://edwardng.vercel.app/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script>
+      document.documentElement.classList.add("js");
+      (function () {
+        function check() {
+          if (!window.jQuery) document.documentElement.classList.remove("js");
+        }
+        window.addEventListener("load", check);
+        window.setTimeout(check, 4000);
+      })();
+    </script>
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="mediaqueries.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Edward Nguyen",
+        "jobTitle": "Senior Data Engineer",
+        "url": "https://edwardng.vercel.app/",
+        "image": "https://edwardng.vercel.app/assets/edward-nguyen.jpg",
+        "worksFor": { "@type": "Organization", "name": "Trendii", "url": "https://www.trendii.com/" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Monash University" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Melbourne", "addressCountry": "AU" },
+        "knowsAbout": [
+          "Data engineering",
+          "Azure Databricks",
+          "Snowflake",
+          "AWS",
+          "Lakehouse architecture",
+          "Data Vault 2.0",
+          "Kimball dimensional modelling",
+          "Terraform"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/edwardngt/",
+          "https://github.com/dean6969",
+          "https://www.kaggle.com/chungtnguyen"
+        ]
+      }
+    </script>
   </head>
   <body>
-    <nav id="desktop-nav">
-      <div class="logo">Edward Nguyen</div>
-      <div>
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header" id="top">
+      <span class="progress" aria-hidden="true"></span>
+      <div class="wrap site-header__in">
+        <a class="brand" href="#top">Edward Nguyen</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="site-nav" id="site-nav" aria-label="Sections">
+          <a href="#platform">Platform</a>
+          <a href="#experience">Experience</a>
+          <a href="#stack">Stack</a>
+          <a href="#projects">Projects</a>
+          <a href="#education">Education</a>
+          <a href="#contact">Contact</a>
+          <a class="btn btn--sm" href="assets/Edward_Ng_resume.pdf" download="Edward_Nguyen_CV.pdf">Download CV</a>
+        </nav>
       </div>
-    </nav>
-    <nav id="hamburger-nav">
-      <div class="logo">Edward Nguyen</div>
-      <div class="hamburger-menu">
-        <div class="hamburger-icon" onclick="toggleMenu()">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-        <div class="menu-links">
-          <li><a href="#about" onclick="toggleMenu()">About</a></li>
-          <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
-          <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
-          <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
-        </div>
-      </div>
-    </nav>
-    <section id="profile">
-      <div class="section__pic-container">
-        <img src="./assets/profile_image.png" alt="Edward Nguyen profile picture" />
-      </div>
-      <div class="section__text">
-        <p class="section__text__p1">Hello, My name is</p>
-        <h1 class="title">Edward Nguyen</h1>
-        <div class="typed">
-          <span class="section__text__p2">I'm a</span>
-        <span class="section__text__p2" data-typewriter="Data Scientist...,Data Analyst...,Data Engineer..."></span>
-        </div>
-        
-        <!-- <p class="section__text__p2">Data Analyst</p> -->
-        <div class="btn-container">
-          <button
-            class="btn btn-color-2"
-            onclick="window.open('./assets/Edward_Ng_resume.pdf')"
-          >
-            Download CV
-          </button>
-          <button class="btn btn-color-1" onclick="location.href='./#contact'">
-            Contact Info
-          </button>
-        </div>
-        <div id="socials-container">
-          <img
-            src="./assets/linkedin.png"
-            alt="My LinkedIn profile"
-            class="icon"
-            onclick="location.href='https://www.linkedin.com/in/edwardngt/'"
-          />
-          <img
-            src="./assets/github.png"
-            alt="My Github profile"
-            class="icon"
-            onclick="location.href='https://github.com/dean6969'"
-          />
-        </div>
-      </div>
-    </section>
-    <section id="about">
-      <p class="section__text__p1">Get To Know More</p>
-      <h1 class="title">About Me</h1>
-      <div class="section-container">
-        <div class="section__pic-container">
-          <img
-            src="./assets/profile_chung2.png"
-            alt="Profile picture"
-            class="about-pic"
-          />
-        </div>
-        <div class="about-details-container">
-          <div class="about-containers">
-            <div class="details-container">
-              <img
-                src="./assets/experience.png"
-                alt="Experience icon"
-                class="icon"
-              />
-              <h3>Experience</h3>
-              <p>2+ years <br />Data Analyst</p>
-            </div>
-            <div class="details-container">
-              <img
-                src="./assets/education.png"
-                alt="Education icon"
-                class="icon"
-              />
-              <h3>Education</h3>
-              <p>M.Sc. Masters Degree in Data Science<br />B.Sc. Bachelors Degree in finance</p>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" id="intro" aria-labelledby="hero-title">
+        <canvas class="hero__canvas" aria-hidden="true"></canvas>
+        <div class="wrap hero__grid">
+          <div class="hero__main">
+            <p class="who">
+              <span class="who__ring">
+                <img
+                  class="who__photo"
+                  src="assets/edward-nguyen.jpg"
+                  width="56"
+                  height="56"
+                  alt="Portrait of Edward Nguyen"
+                />
+              </span>
+              <span class="who__text">
+                <strong>Edward Nguyen</strong>
+                <span>Senior Data Engineer at Trendii, Melbourne</span>
+              </span>
+            </p>
+            <h1 id="hero-title" aria-label="I migrate data platforms and cut what they cost to run.">
+              <span class="w" aria-hidden="true"><span style="--i: 0">I</span></span>
+              <span class="w" aria-hidden="true"><span style="--i: 1">migrate</span></span>
+              <span class="w" aria-hidden="true"><span style="--i: 2">data</span></span>
+              <span class="w" aria-hidden="true"><span style="--i: 3">platforms</span></span>
+              <span class="w" aria-hidden="true"><span style="--i: 4">and</span></span>
+              <span class="w" aria-hidden="true"><span style="--i: 5">cut</span></span>
+              <span class="w" aria-hidden="true"><span style="--i: 6">what</span></span>
+              <span class="w" aria-hidden="true"><span style="--i: 7">they</span></span>
+              <span class="w" aria-hidden="true"><span style="--i: 8">cost</span></span>
+              <span class="w" aria-hidden="true"><span style="--i: 9">to</span></span>
+              <span class="w" aria-hidden="true"><span style="--i: 10">run.</span></span>
+            </h1>
+            <p class="lead">
+              Five-plus years building lakehouses and warehouses on Azure, AWS and GCP. At Trendii I led the move
+              from BigQuery to Azure Databricks in about two months. Before that I moved SQL Server workloads to AWS
+              and Snowflake for Dentsu's enterprise clients.
+            </p>
+            <div class="actions">
+              <a class="btn" href="assets/Edward_Ng_resume.pdf" download="Edward_Nguyen_CV.pdf" data-magnetic>Download CV</a>
+              <a class="btn btn--ghost" href="mailto:edwardngu96@gmail.com" data-magnetic>Email me</a>
+              <a class="link" href="https://www.linkedin.com/in/edwardngt/" target="_blank" rel="noopener">LinkedIn</a>
+              <a class="link" href="https://github.com/dean6969" target="_blank" rel="noopener">GitHub</a>
             </div>
           </div>
-          <div class="text-container">
-            <p class="onlyp">
-              Highly driven and dedicated data analyst with experience in data cleaning, manipulation, visualisation and interpretation.
-              Proficient in machine learning, deep learning, data analysis, exploration and modelling. Skilled in SQL, python, R, PowerBI and Tableau.
-              Proven success in developing data-driven strategies and presenting executive management with actionable and useful insights.
-              Willing to take any task to help the team.
+
+          <aside class="ledger" aria-labelledby="ledger-title">
+            <p class="label" id="ledger-title" data-scramble>Trendii, before and after</p>
+            <dl>
+              <div class="ledger__row">
+                <dt>Pipelines</dt>
+                <dd>
+                  <span class="ledger__nums">
+                    <s>300</s>
+                    <svg viewBox="0 0 40 20" aria-hidden="true" focusable="false">
+                      <path d="M0 10h37M28 2l9 8-9 8" fill="none" stroke="currentColor" stroke-width="2.5" />
+                    </svg>
+                    <span class="sr">to</span>
+                    <b data-count-from="300" data-count-to="80">80</b>
+                  </span>
+                  <span class="ledger__note">About 300 legacy jobs consolidated into about 80 reusable workflows.</span>
+                </dd>
+              </div>
+              <div class="ledger__row">
+                <dt>Monthly compute</dt>
+                <dd>
+                  <span class="ledger__nums">
+                    <s>$1.5K</s>
+                    <svg viewBox="0 0 40 20" aria-hidden="true" focusable="false">
+                      <path d="M0 10h37M28 2l9 8-9 8" fill="none" stroke="currentColor" stroke-width="2.5" />
+                    </svg>
+                    <span class="sr">to</span>
+                    <b data-count-from="1500" data-count-to="300" data-prefix="$">$300</b>
+                  </span>
+                  <span class="ledger__note">Roughly 80% lower after the move to Databricks job clusters.</span>
+                </dd>
+              </div>
+              <div class="ledger__row">
+                <dt>Conversion rate</dt>
+                <dd>
+                  <span class="ledger__nums">
+                    <s>0.5%</s>
+                    <svg viewBox="0 0 40 20" aria-hidden="true" focusable="false">
+                      <path d="M0 10h37M28 2l9 8-9 8" fill="none" stroke="currentColor" stroke-width="2.5" />
+                    </svg>
+                    <span class="sr">to</span>
+                    <b data-count-from="0.5" data-count-to="2.5" data-decimals="1" data-suffix="%">2.5%</b>
+                  </span>
+                  <span class="ledger__note">On product ads, helped by a Bayesian eCPM ranking pipeline.</span>
+                </dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Platform lineage -->
+      <section class="band" id="platform" aria-labelledby="platform-title" data-spot>
+        <div class="wrap">
+          <header class="band__head" data-reveal>
+            <div>
+              <p class="label" data-scramble>Current platform</p>
+              <h2 id="platform-title" data-words>The lakehouse I run at Trendii</h2>
+            </div>
+            <p>
+              A medallion lakehouse on Azure Databricks. Ad events arrive through Event Hubs, get modelled into a star
+              schema, and reach brands and publishers as dashboards.
+            </p>
+          </header>
+
+          <ol class="flow" data-stagger aria-label="Data flow, from sources to dashboards">
+            <li class="stage stage--edge" data-edge="ingest">
+              <i class="stage__pulse" aria-hidden="true"></i>
+              <p class="stage__tag">Sources</p>
+              <h3>Azure Event Hubs</h3>
+              <p>Click and pixel events in AVRO.</p>
+              <h3>APIs and databases</h3>
+              <p>Pulled on schedule by Azure Data Factory.</p>
+            </li>
+            <li class="stage stage--bronze" data-edge="conform">
+              <i class="stage__pulse" aria-hidden="true"></i>
+              <p class="stage__tag"><i class="medal" aria-hidden="true"></i>Bronze</p>
+              <h3>Raw Delta tables</h3>
+              <p>Events landed in Delta Lake as they arrive.</p>
+            </li>
+            <li class="stage stage--silver" data-edge="aggregate">
+              <i class="stage__pulse" aria-hidden="true"></i>
+              <p class="stage__tag"><i class="medal" aria-hidden="true"></i>Silver</p>
+              <h3>Star schema</h3>
+              <p>Fact and shared dimension tables, governed in Unity Catalog.</p>
+            </li>
+            <li class="stage stage--gold" data-edge="query">
+              <i class="stage__pulse" aria-hidden="true"></i>
+              <p class="stage__tag"><i class="medal" aria-hidden="true"></i>Gold</p>
+              <h3>Reporting datasets</h3>
+              <p>Aggregates for publisher, brand and conversion reporting.</p>
+            </li>
+            <li class="stage stage--edge">
+              <i class="stage__pulse" aria-hidden="true"></i>
+              <p class="stage__tag">Serve</p>
+              <h3>Synapse Serverless</h3>
+              <p>SQL over the gold layer.</p>
+              <h3>Metabase, Lakeview, Genie</h3>
+              <p>100+ questions for brands and publishers, 15+ internal dashboards.</p>
+            </li>
+          </ol>
+
+          <dl class="band__foot" data-stagger>
+            <div>
+              <dt>Orchestration</dt>
+              <dd>Azure Data Factory schedules ingestion. Databricks job clusters run the Spark work.</dd>
+            </div>
+            <div>
+              <dt>Data quality</dt>
+              <dd>
+                Bot-click detection on the click and pixel pipelines, plus anomaly alerts for traffic swings and
+                publisher outages.
+              </dd>
+            </div>
+            <div>
+              <dt>Infrastructure</dt>
+              <dd>Storage, Key Vault and Databricks defined in Terraform and deployed through Azure DevOps.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="wrap about">
+          <div class="about__text" data-stagger>
+            <h2 class="sr" id="about-title">About</h2>
+            <p>
+              I'm a Senior Data Engineer at Trendii, an AdTech platform in Melbourne, where I lead a three-person data
+              team and own the platform from ingestion to dashboards.
+            </p>
+            <p>
+              My specialty is cloud data platform migration. I have done it twice in production: BigQuery to Azure
+              Databricks at Trendii, and on-prem SQL Server to AWS and Snowflake for Dentsu's enterprise clients,
+              including NAB, QBCC and Veolia.
+            </p>
+            <p>
+              I model with Kimball star schemas and Data Vault 2.0, and I pay close attention to what a platform costs
+              to run. I hold an MSc in Data Science from Monash University. Right now I'm exploring LLMs and
+              contextual AI on top of the lakehouse.
             </p>
           </div>
+          <dl class="facts" data-stagger>
+            <div>
+              <dt>Based in</dt>
+              <dd>Melbourne, Australia</dd>
+            </div>
+            <div>
+              <dt>Role</dt>
+              <dd>Senior Data Engineer, Trendii</dd>
+            </div>
+            <div>
+              <dt>Experience</dt>
+              <dd>5+ years in data</dd>
+            </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>Cloud migrations, lakehouse architecture, cost</dd>
+            </div>
+            <div>
+              <dt>Modelling</dt>
+              <dd>Data Vault 2.0, Kimball</dd>
+            </div>
+            <div>
+              <dt>Industries</dt>
+              <dd>AdTech, banking, government, utilities, EdTech, fintech</dd>
+            </div>
+          </dl>
         </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#experience'"
-      />
-    </section>
-    <section id="experience">
-      <p class="section__text__p1">Explore My</p>
-      <h1 class="title">Experience</h1>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container">
-            <h2 class="experience-sub-title">Tools</h2>
-            <div class="article-container">
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Python</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>R</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>PowerBI</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Git</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Tableau</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Tensorflow</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Pytorch</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Pandas</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
+      </section>
+
+      <!-- Experience -->
+      <section class="section" id="experience" aria-labelledby="experience-title">
+        <div class="wrap">
+          <header class="section__head" data-reveal>
+            <h2 id="experience-title" data-words>Experience</h2>
+            <p>Five roles across three clouds. The full detail is in the CV.</p>
+          </header>
+
+          <article class="role" data-reveal id="trendii">
+            <div class="role__when">
+              <strong>Oct 2025 to present</strong>
+              Melbourne, Australia
+              <span class="role__now">Current</span>
             </div>
-          </div>
-          <div class="details-container">
-            <h2 class="experience-sub-title">Database</h2>
-            <div class="article-container">
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>PostgreSQL</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Oracle</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>MySQL</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>MSSQL</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
+            <div class="role__body">
+              <h3>Trendii</h3>
+              <p class="role__title">Senior Data Engineer <span>· AdTech</span></p>
+              <ul class="role__points" data-stagger>
+                <li>
+                  Led the migration of the production data platform from GCP BigQuery to Azure Databricks in about two
+                  months, consolidating roughly <b>300 legacy pipelines into about 80</b> reusable workflows.
+                </li>
+                <li>
+                  Cut monthly compute cost by <b>about 80%</b>, from around $1.5K to $300, by moving workloads onto
+                  Databricks job clusters and reusable Spark patterns.
+                </li>
+                <li>
+                  Built a medallion lakehouse: bronze ingestion from Azure Event Hubs (AVRO), a star-schema silver
+                  layer governed in Unity Catalog, and gold served through Azure Synapse Serverless.
+                </li>
+                <li>
+                  Designed a Bayesian eCPM ranking pipeline for product ads, which helped lift conversion rate from
+                  <b>0.5% to 2.5%</b>.
+                </li>
+                <li>
+                  Added bot-click detection, anomaly detection and alerting across the click and pixel pipelines, so
+                  traffic spikes and publisher-side ad outages get investigated early.
+                </li>
+                <li>
+                  Lead a three-person data team of two data engineers and one analyst, covering technical design,
+                  backlog, documentation and production support.
+                </li>
+                <li>
+                  Serve brands and publishers through Metabase and Databricks Lakeview and Genie: two analytics
+                  products with 100+ questions, plus 15+ internal dashboards.
+                </li>
+                <li>Manage Azure Storage, Key Vault and Databricks with Terraform, deployed through Azure DevOps.</li>
+              </ul>
+              <ul class="chips" data-stagger aria-label="Main tools at Trendii">
+                <li>Azure Databricks</li>
+                <li>Azure Data Factory</li>
+                <li>Delta Lake</li>
+                <li>Unity Catalog</li>
+                <li>Synapse</li>
+                <li>PySpark</li>
+                <li>Event Hubs</li>
+                <li>Terraform</li>
+                <li>Azure DevOps</li>
+                <li>Metabase</li>
+              </ul>
             </div>
+          </article>
+
+          <article class="role" data-reveal id="dentsu">
+            <div class="role__when">
+              <strong>Mar 2024 to Sep 2024</strong>
+              Melbourne, Australia
+            </div>
+            <div class="role__body">
+              <h3>Dentsu</h3>
+              <p class="role__title">Data Engineer <span>· Consulting</span></p>
+              <p class="role__intro">
+                Consulting data engineering for enterprise clients in banking, government and utilities. Delivered 5+
+                end-to-end data solutions across finance, energy, construction and marketing.
+              </p>
+              <dl class="clients" data-stagger>
+                <div>
+                  <dt>NAB</dt>
+                  <dd class="clients__sector">Banking</dd>
+                  <dd>Migrated Adobe Analytics data feeds to an AWS pipeline built on Lambda and Glue.</dd>
+                </div>
+                <div>
+                  <dt>QBCC</dt>
+                  <dd class="clients__sector">Government</dd>
+                  <dd>Built the AWS data platform.</dd>
+                </div>
+                <div>
+                  <dt>Veolia</dt>
+                  <dd class="clients__sector">Utilities</dd>
+                  <dd>Data engineering delivery on AWS and Snowflake.</dd>
+                </div>
+              </dl>
+              <ul class="role__points" data-stagger>
+                <li>
+                  Moved on-prem SQL Server workloads to a cloud data platform on AWS and Snowflake, modelled with dbt
+                  in Data Vault 2.0 and Kimball star schemas over millions to billions of records.
+                </li>
+                <li>
+                  Built and maintained 10+ pipelines on AWS (Lambda, Glue, EMR, SQS, SNS, ECS Fargate), which raised
+                  processing efficiency by <b>30%</b> and cut operating cost by <b>20%</b>.
+                </li>
+                <li>
+                  Built streaming ingestion with Kinesis and Kafka into EMR PySpark at <b>99.9% uptime</b>, with 40%
+                  lower ingestion latency.
+                </li>
+                <li>
+                  Automated infrastructure with CDK and Terraform, and CI/CD on CodePipeline and Azure DevOps, which
+                  cut deployment time by <b>80%</b>.
+                </li>
+                <li>Managed Redshift data architectures holding more than 10 TB.</li>
+              </ul>
+              <ul class="chips" data-stagger aria-label="Main tools at Dentsu">
+                <li>AWS</li>
+                <li>Snowflake</li>
+                <li>dbt</li>
+                <li>Lambda</li>
+                <li>Glue</li>
+                <li>Kinesis</li>
+                <li>Kafka</li>
+                <li>Redshift</li>
+                <li>Terraform</li>
+                <li>CDK</li>
+                <li>Tableau</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="role" data-reveal id="pte-master">
+            <div class="role__when">
+              <strong>Jan 2023 to Mar 2024</strong>
+              Sydney, Australia
+            </div>
+            <div class="role__body">
+              <h3>PTE Master</h3>
+              <p class="role__title">Data Engineer <span>· EdTech</span></p>
+              <ul class="role__points" data-stagger>
+                <li>
+                  Designed the warehouse schema and automated ELT with Airflow, loading API and database data from an
+                  S3 data lake into Snowflake.
+                </li>
+                <li>Transformed data with dbt (SQL, Jinja, macros) into models that feed Power BI reporting.</li>
+                <li>
+                  Tuned Snowflake through clustering checks and micro-partition rebuilds for a
+                  <b>20% performance gain</b>.
+                </li>
+                <li>Built real-time ingestion with S3, EventBridge, Kinesis, SQS and Snowpipe.</li>
+                <li>Provisioned AWS with Terraform and CloudFormation, with GitHub Actions for CI/CD.</li>
+              </ul>
+              <ul class="chips" data-stagger aria-label="Main tools at PTE Master">
+                <li>Snowflake</li>
+                <li>Airflow</li>
+                <li>dbt</li>
+                <li>AWS</li>
+                <li>Snowpipe</li>
+                <li>Terraform</li>
+                <li>Power BI</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="role" data-reveal id="jung-talents">
+            <div class="role__when">
+              <strong>Jan 2022 to Dec 2022</strong>
+              Melbourne, Australia
+            </div>
+            <div class="role__body">
+              <h3>Jung Talents</h3>
+              <p class="role__title">Data Engineer <span>· Retail and energy</span></p>
+              <ul class="role__points" data-stagger>
+                <li>
+                  Orchestrated and migrated ETL workflows with Airflow on Cloud Composer across PySpark and Hadoop
+                  workloads.
+                </li>
+                <li>Transformed data with dbt in BigQuery, serving Looker dashboards.</li>
+                <li>Secured data with IAM roles and Cloud KMS encryption.</li>
+                <li>
+                  Built real-time streaming with Cloud Pub/Sub, with Terraform and GitHub Actions for infrastructure
+                  and CI/CD.
+                </li>
+              </ul>
+              <ul class="chips" data-stagger aria-label="Main tools at Jung Talents">
+                <li>GCP</li>
+                <li>BigQuery</li>
+                <li>Cloud Composer</li>
+                <li>dbt</li>
+                <li>PySpark</li>
+                <li>Pub/Sub</li>
+                <li>Looker</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="role" data-reveal id="vnpay">
+            <div class="role__when">
+              <strong>Oct 2019 to Oct 2021</strong>
+              Hanoi, Vietnam
+            </div>
+            <div class="role__body">
+              <h3>VNPAY</h3>
+              <p class="role__title">Operation Analyst <span>· Fintech</span></p>
+              <ul class="role__points" data-stagger>
+                <li>
+                  Led a small cross-functional team optimising e-invoice systems for major banks and SMEs, which
+                  raised overall system efficiency by <b>20%</b>.
+                </li>
+                <li>Analysed Oracle and SQL Server data with SQL, Excel and Power BI to support business decisions.</li>
+                <li>Ran A/B tests and predictive models that cut operational risk by <b>15%</b>.</li>
+              </ul>
+              <ul class="chips" data-stagger aria-label="Main tools at VNPAY">
+                <li>SQL</li>
+                <li>Oracle</li>
+                <li>SQL Server</li>
+                <li>Power BI</li>
+                <li>Excel</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Stack by role -->
+      <section class="section" id="stack" aria-labelledby="stack-title">
+        <div class="wrap">
+          <header class="section__head" data-reveal>
+            <h2 id="stack-title" data-words>Stack by role</h2>
+            <p>What I used, and where. Read across a row to see the same job done with different tools.</p>
+          </header>
+
+          <div class="matrix-scroll" data-reveal tabindex="0" role="region" aria-labelledby="stack-title">
+            <table class="matrix" id="matrix" data-col="1">
+              <colgroup>
+                <col />
+                <col />
+                <col />
+                <col />
+                <col />
+                <col />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col"><span class="sr">Capability</span></th>
+                  <th scope="col"><a href="#trendii">Trendii</a><small>2025 to now</small></th>
+                  <th scope="col"><a href="#dentsu">Dentsu</a><small>2024</small></th>
+                  <th scope="col"><a href="#pte-master">PTE Master</a><small>2023 to 2024</small></th>
+                  <th scope="col"><a href="#jung-talents">Jung Talents</a><small>2022</small></th>
+                  <th scope="col"><a href="#vnpay">VNPAY</a><small>2019 to 2021</small></th>
+                </tr>
+              </thead>
+              <tbody data-stagger>
+                <tr>
+                  <th scope="row">Cloud</th>
+                  <td>Azure, migrating off GCP</td>
+                  <td>AWS, with SQL Server as the source</td>
+                  <td>AWS</td>
+                  <td>GCP</td>
+                  <td class="is-empty"><span aria-hidden="true">&ndash;</span><span class="sr">None</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Warehouse</th>
+                  <td>Databricks, Delta Lake, Unity Catalog, Synapse</td>
+                  <td>Snowflake, Redshift</td>
+                  <td>Snowflake</td>
+                  <td>BigQuery</td>
+                  <td>Oracle, SQL Server</td>
+                </tr>
+                <tr>
+                  <th scope="row">Processing</th>
+                  <td>PySpark, SQL, Python</td>
+                  <td>EMR PySpark, Glue, Lambda, dbt</td>
+                  <td>dbt, SQL, Python</td>
+                  <td>PySpark, Hadoop, dbt</td>
+                  <td>SQL, Excel</td>
+                </tr>
+                <tr>
+                  <th scope="row">Orchestration</th>
+                  <td>Azure Data Factory, Databricks jobs</td>
+                  <td>Event-driven: Lambda, SQS, SNS</td>
+                  <td>Airflow</td>
+                  <td>Airflow on Cloud Composer</td>
+                  <td class="is-empty"><span aria-hidden="true">&ndash;</span><span class="sr">None</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Streaming</th>
+                  <td>Event Hubs (AVRO)</td>
+                  <td>Kinesis, Kafka</td>
+                  <td>Kinesis, EventBridge, SQS, Snowpipe</td>
+                  <td>Pub/Sub</td>
+                  <td class="is-empty"><span aria-hidden="true">&ndash;</span><span class="sr">None</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Modelling</th>
+                  <td>Kimball star schema</td>
+                  <td>Data Vault 2.0, Kimball</td>
+                  <td>Warehouse schema design</td>
+                  <td>dbt models</td>
+                  <td class="is-empty"><span aria-hidden="true">&ndash;</span><span class="sr">None</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">IaC and CI/CD</th>
+                  <td>Terraform, Azure DevOps</td>
+                  <td>CDK, Terraform, CodePipeline, Azure DevOps</td>
+                  <td>Terraform, CloudFormation, GitHub Actions</td>
+                  <td>Terraform, GitHub Actions</td>
+                  <td class="is-empty"><span aria-hidden="true">&ndash;</span><span class="sr">None</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">BI</th>
+                  <td>Metabase, Lakeview and Genie, Power BI</td>
+                  <td>Tableau</td>
+                  <td>Power BI</td>
+                  <td>Looker</td>
+                  <td>Power BI</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#projects'"
-      />
-    </section>
-    <section id="projects">
-      <p class="section__text__p1">Browse My Recent</p>
-      <h1 class="title">Projects</h1>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project_1.png"
-                alt="Project 1"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">PTE Master</h2>
-            <div class="btn-container">
-              <!-- <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/'"
-              >
-                Github
-              </button> -->
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://www.masterpte.com.au/'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project_2.png"
-                alt="Project 2"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Monthly Utility Bill Prediction</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/dean6969/Electricity-bill-prediction-R-machine-learning-A-B-testing'"
-              >
-                Github
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project_3.png"
-                alt="Project 3"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Real time streaming data</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/dean6969/Real-time-streaming-data/blob/main/consumer.ipynb'"
-              >
-                Github
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project_4.png"
-                alt="Project 1"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Data Cleaning in Python</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/dean6969/Data-cleaning-in-python'"
-              >
-                Github
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project_5.png"
-                alt="Project 2"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Working with spartial data</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/dean6969/working-with-spartial-data'"
-              >
-                Github
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project_6.png"
-                alt="Project 3"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Monthly Sale report</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/dean6969/Monthly-sale-report-powerbi'"
-              >
-                Github
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#contact'"
-      />
-    </section>
-    <section id="contact">
-      <p class="section__text__p1">Get in Touch</p>
-      <h1 class="title">Contact Me</h1>
-      <div class="contact-info-upper-container">
-        <div class="contact-info-container">
-          <img
-            src="./assets/email.png"
-            alt="Email icon"
-            class="icon contact-icon email-icon"
-          />
-          <p><a href="mailto:edwardngu96@gmail.com">edwardngu96@gmail.com</a></p>
-        </div>
-        <div class="contact-info-container">
-          <img
-            src="./assets/linkedin.png"
-            alt="LinkedIn icon"
-            class="icon contact-icon"
-          />
-          <p><a href="https://www.linkedin.com/in/thanh-chung-nguyen-139b16153/">LinkedIn</a></p>
-        </div>
-      </div>
-    </section>
-    <footer>
-      <nav>
-        <div class="nav-links-container">
-          <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
+      </section>
+
+      <!-- Projects -->
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <div class="wrap">
+          <header class="section__head" data-reveal>
+            <h2 id="projects-title" data-words>Side projects</h2>
+            <p>Built outside work to try a tool end to end. All of them are public on GitHub.</p>
+          </header>
+
+          <ul class="projects" data-stagger>
+            <li class="project">
+              <div>
+                <h3>
+                  <a
+                    href="https://github.com/dean6969/End-to-End-data-pipeline-deployment-with-bianance-API-and-data-vault-2.0"
+                    target="_blank"
+                    rel="noopener"
+                    >Binance pipeline with Data Vault 2.0</a
+                  >
+                </h3>
+                <p>
+                  Ingestion and processing on AWS Lambda and Kinesis, orchestrated by Airflow and deployed with
+                  Terraform modules and CodeDeploy. Modelled in Data Vault 2.0.
+                </p>
+              </div>
+              <p class="project__tags">Python · Terraform · Airflow</p>
+            </li>
+            <li class="project">
+              <div>
+                <h3>
+                  <a
+                    href="https://github.com/dean6969/databrick-DBT-ETL-pipeline-digibank"
+                    target="_blank"
+                    rel="noopener"
+                    >Customer 360 on Databricks</a
+                  >
+                </h3>
+                <p>
+                  A gold-layer customer 360 table built with dbt on Delta, with SCD2 dimensions and tests, from four
+                  raw banking feeds.
+                </p>
+              </div>
+              <p class="project__tags">Databricks · dbt · Delta</p>
+            </li>
+            <li class="project">
+              <div>
+                <h3>
+                  <a
+                    href="https://github.com/dean6969/Streaming-data-on-AWS-kinesis-Data-stream-Lambda-S3-IAM-roles-Cloudwatch-"
+                    target="_blank"
+                    rel="noopener"
+                    >Streaming on AWS Kinesis</a
+                  >
+                </h3>
+                <p>Kinesis Data Streams into Lambda and S3, with IAM roles and CloudWatch, provisioned as code.</p>
+              </div>
+              <p class="project__tags">AWS · Terraform · Python</p>
+            </li>
+            <li class="project">
+              <div>
+                <h3>
+                  <a
+                    href="https://github.com/dean6969/end-to-end-data-pipelines-and-data-ingestion-with-multiple-data-sources"
+                    target="_blank"
+                    rel="noopener"
+                    >Multi-source ingestion pipelines</a
+                  >
+                </h3>
+                <p>End-to-end pipelines that ingest from several data sources, with the infrastructure as code.</p>
+              </div>
+              <p class="project__tags">Terraform</p>
+            </li>
+            <li class="project">
+              <div>
+                <h3>
+                  <a
+                    href="https://github.com/dean6969/Airbnb-Data-analytics-using-DBT-and-build-CI-CD-on-github-action"
+                    target="_blank"
+                    rel="noopener"
+                    >Airbnb analytics with dbt</a
+                  >
+                </h3>
+                <p>dbt transformations for Airbnb analytics, with CI/CD on GitHub Actions.</p>
+              </div>
+              <p class="project__tags">dbt · GitHub Actions</p>
+            </li>
+            <li class="project">
+              <div>
+                <h3>
+                  <a href="https://github.com/dean6969/Real-time-streaming-data" target="_blank" rel="noopener"
+                    >Real-time customer prediction</a
+                  >
+                </h3>
+                <p>Kafka topics read with Spark Structured Streaming to predict potential customers in real time.</p>
+              </div>
+              <p class="project__tags">Kafka · Spark Streaming</p>
+            </li>
           </ul>
         </div>
-      </nav>
-      <p>Copyright &#169; 2023 Edward Nguyen. All Rights Reserved.</p>
+      </section>
+
+      <!-- Education and recognition -->
+      <section class="section" id="education" aria-labelledby="education-title">
+        <div class="wrap">
+          <header class="section__head" data-reveal>
+            <h2 id="education-title" data-words>Education and recognition</h2>
+            <p>A finance degree first, then a master's in data science while working as a data engineer.</p>
+          </header>
+
+          <div class="split">
+            <div>
+              <p class="label" data-scramble>Education</p>
+              <ul class="schools" data-stagger>
+                <li>
+                  <h3>Monash University</h3>
+                  <p class="schools__degree">MSc in Data Science</p>
+                  <p class="schools__meta">Jul 2021 to Jul 2023 · Melbourne, Victoria</p>
+                  <p class="schools__note">
+                    Machine learning, statistical data modelling, big data processing, applied data analysis, software
+                    engineering.
+                  </p>
+                </li>
+                <li>
+                  <h3>Academy of Policy and Development</h3>
+                  <p class="schools__degree">Bachelor of Arts in Banking and Finance</p>
+                  <p class="schools__meta">Sep 2015 to Sep 2019 · Hanoi, Vietnam</p>
+                  <p class="schools__note">Graduated with Distinction.</p>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <p class="label" data-scramble>Certifications and awards</p>
+              <ul class="awards" data-stagger>
+                <li>
+                  <span class="awards__year">2024</span>
+                  <span><b>Certified</b> Alteryx Designer Core</span>
+                </li>
+                <li>
+                  <span class="awards__year">2023</span>
+                  <span><b>Certified</b> Google TensorFlow Developer</span>
+                </li>
+                <li>
+                  <span class="awards__year">2022</span>
+                  <span><b>Top 3</b> Monash Datathon</span>
+                </li>
+                <li>
+                  <span class="awards__year">2022</span>
+                  <span><b>Top 5</b> Consciousness Metre Challenge</span>
+                </li>
+                <li>
+                  <span class="awards__year">2020</span>
+                  <span><b>Top 2</b> Meta Developer Circles Program, Hanoi, for an AI nutrition chatbot</span>
+                </li>
+                <li>
+                  <span class="awards__year">2020</span>
+                  <span><b>Certified</b> Applied Data Scientist, WorldQuant University bootcamp</span>
+                </li>
+                <li>
+                  <span class="awards__year">2020</span>
+                  <span><b>Certified</b> Data Science Bootcamp</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Contact -->
+    <footer class="contact" id="contact" aria-labelledby="contact-title" data-spot>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Azure Databricks</span><span>Snowflake</span><span>AWS</span><span>dbt</span><span>Terraform</span><span>Data Vault 2.0</span><span>Kimball</span><span>PySpark</span><span>Delta Lake</span>
+          <span>Azure Databricks</span><span>Snowflake</span><span>AWS</span><span>dbt</span><span>Terraform</span><span>Data Vault 2.0</span><span>Kimball</span><span>PySpark</span><span>Delta Lake</span>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="contact__grid">
+          <div>
+            <p class="label" data-scramble>Contact</p>
+            <h2 id="contact-title" data-words>Planning a migration, or a platform that costs too much?</h2>
+            <p class="contact__lead" data-reveal>
+              I'm based in Melbourne and happy to talk about lakehouse architecture, Databricks, Snowflake, Data Vault
+              or cloud cost.
+            </p>
+            <p class="contact__mail" data-reveal>
+              <a href="mailto:edwardngu96@gmail.com">edwardngu96@gmail.com</a>
+              <button class="copy" type="button" data-copy="edwardngu96@gmail.com" hidden>Copy</button>
+            </p>
+          </div>
+          <dl class="contact__links" data-stagger>
+            <div>
+              <dt>LinkedIn</dt>
+              <dd>
+                <a href="https://www.linkedin.com/in/edwardngt/" target="_blank" rel="noopener"
+                  >linkedin.com/in/edwardngt</a
+                >
+              </dd>
+            </div>
+            <div>
+              <dt>GitHub</dt>
+              <dd><a href="https://github.com/dean6969" target="_blank" rel="noopener">github.com/dean6969</a></dd>
+            </div>
+            <div>
+              <dt>Kaggle</dt>
+              <dd>
+                <a href="https://www.kaggle.com/chungtnguyen" target="_blank" rel="noopener"
+                  >kaggle.com/chungtnguyen</a
+                >
+              </dd>
+            </div>
+            <div>
+              <dt>CV</dt>
+              <dd><a href="assets/Edward_Ng_resume.pdf" download="Edward_Nguyen_CV.pdf">Download the PDF</a></dd>
+            </div>
+            <div id="clock-row" hidden>
+              <dt>Local time</dt>
+              <dd><span id="melbourne-time"></span> in Melbourne</dd>
+            </div>
+          </dl>
+        </div>
+        <p class="contact__legal">
+          <span>&copy; <span id="year">2026</span> Edward Nguyen</span>
+          <a href="#top">Back to top</a>
+        </p>
+      </div>
     </footer>
-    <script src="script.js"></script>
+
+    <script
+      src="https://code.jquery.com/jquery-3.7.1.min.js"
+      integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+      crossorigin="anonymous"
+      defer
+    ></script>
+    <script src="script.js" defer></script>
   </body>
 </html>
